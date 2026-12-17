@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio & Sertifikat | Information Systems & Web Developer</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Instrument Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'serif'],
+          },
+          colors: {
+            paper: '#FAF8F5',
+            ink: '#1C1917',
+            darkpaper: '#141312',
+            darkcard: '#1F1D1B',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-paper text-ink dark:bg-darkpaper dark:text-stone-100 transition-colors duration-300 font-sans antialiased selection:bg-teal-700 selection:text-white">
+
+  <!-- Soft Ambient Color Blobs -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-teal-200/30 dark:bg-teal-900/15 blur-3xl"></div>
+    <div class="absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-amber-200/30 dark:bg-amber-900/10 blur-3xl"></div>
+    <div class="absolute bottom-0 left-1/3 w-96 h-96 rounded-full bg-sky-200/30 dark:bg-sky-900/10 blur-3xl"></div>
+  </div>
+
+  <!-- Floating Pill Navbar -->
+  <div class="fixed top-5 inset-x-0 z-40 flex justify-center px-4">
+    <nav class="flex items-center gap-3 sm:gap-6 px-5 py-2.5 rounded-full bg-white/85 dark:bg-darkcard/85 backdrop-blur-md border border-stone-200/80 dark:border-stone-800 shadow-sm text-xs sm:text-sm font-medium">
+      <a href="#" class="font-bold tracking-tight text-ink dark:text-white pr-1">Portofolio.</a>
+      <a href="#bento" class="text-stone-600 dark:text-stone-300 hover:text-teal-700 dark:hover:text-teal-400 transition">Profil</a>
+      <a href="#projects" class="text-stone-600 dark:text-stone-300 hover:text-amber-700 dark:hover:text-amber-400 transition">Proyek</a>
+      <a href="#certificates" class="text-stone-600 dark:text-stone-300 hover:text-sky-700 dark:hover:text-sky-400 transition">Sertifikat</a>
+      <a href="#contact" class="text-stone-600 dark:text-stone-300 hover:text-rose-700 dark:hover:text-rose-400 transition">Kontak</a>
+      <div class="h-4 w-[1px] bg-stone-200 dark:bg-stone-700"></div>
+      <button id="theme-toggle" class="p-1.5 rounded-full hover:bg-stone-100 dark:hover:bg-stone-800 transition" aria-label="Ganti Tema">
+        <span id="theme-icon" class="text-xs">🌙</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Hero Section -->
+  <header class="max-w-5xl mx-auto px-6 pt-36 pb-20 md:pt-44 md:pb-24">
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-teal-50 to-amber-50 dark:from-teal-950/60 dark:to-amber-950/40 border border-teal-200/70 dark:border-teal-800/60 text-teal-900 dark:text-teal-300 text-xs font-semibold mb-6">
+      <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+      Terbuka untuk Peluang Magang & Junior Web Developer
+    </div>
+
+    <h1 class="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-[1.08] mb-6">
+      Merancang sistem web yang <span class="font-serif italic font-normal text-teal-700 dark:text-teal-400">rapi,</span> <span class="font-serif italic font-normal text-amber-700 dark:text-amber-400">terstruktur,</span> dan berdampak nyata.
+    </h1>
+
+    <p class="max-w-2xl text-base sm:text-lg text-stone-600 dark:text-stone-400 leading-relaxed mb-9">
+      Halo, saya <strong class="text-ink dark:text-white font-semibold">Muhammad Radia Wirayudha</strong> — mahasiswa Sistem Informasi yang berfokus membangun aplikasi web berbasis Laravel, PHP, dan basis data relasional untuk memecahkan kebutuhan operasional.
+    </p>
+
+    <div class="flex flex-wrap items-center gap-3.5">
+      <a href="#projects" class="px-6 py-3.5 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm transition shadow-sm">
+        Eksplorasi Proyek
+      </a>
+      <button onclick="openAllCertsModal()" class="px-6 py-3.5 rounded-full bg-sky-50 dark:bg-sky-950/40 text-sky-900 dark:text-sky-300 border border-sky-200 dark:border-sky-800/60 hover:bg-sky-100/70 font-semibold text-sm transition">
+        Arsip Sertifikat (<span id="hero-cert-count">6</span>)
+      </button>
+      <a href="#contact" class="px-6 py-3.5 rounded-full bg-white dark:bg-darkcard border border-stone-300 dark:border-stone-700 font-semibold text-sm hover:border-ink dark:hover:border-stone-400 transition">
+        Hubungi Saya
+      </a>
+    </div>
+  </header>
+
+  <!-- Bento Grid Section -->
+  <section id="bento" class="max-w-5xl mx-auto px-6 py-10">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+      
+      <!-- Card 1: Tentang Saya -->
+      <div class="md:col-span-7 p-7 sm:p-8 rounded-3xl bg-white dark:bg-darkcard border border-stone-200/80 dark:border-stone-800 flex flex-col justify-between">
+        <div>
+          <span class="inline-block px-2.5 py-1 rounded-md bg-teal-50 dark:bg-teal-950/50 text-teal-700 dark:text-teal-300 text-xs font-semibold">Tentang Saya</span>
+          <h2 class="text-2xl font-bold mt-3 mb-3">Menggabungkan logika sistem dengan antarmuka yang manusiawi.</h2>
+          <p class="text-sm sm:text-base text-stone-600 dark:text-stone-400 leading-relaxed">
+            Berlatar belakang Sistem Informasi, saya terbiasa menerjemahkan alur proses bisnis—seperti pencatatan layanan kesehatan dan sirkulasi inventaris—menjadi aplikasi web yang mudah dipakai pengguna tanpa mengorbankan integritas data.
+          </p>
+        </div>
+        <div class="mt-8 pt-6 border-t border-stone-100 dark:border-stone-800 grid grid-cols-2 sm:grid-cols-3 gap-4 text-sm">
+          <div>
+            <p class="text-stone-400 text-xs">Fokus Utama</p>
+            <p class="font-semibold mt-0.5 text-teal-800 dark:text-teal-300">Full-Stack Web</p>
+          </div>
+          <div>
+            <p class="text-stone-400 text-xs">Total Kredensial</p>
+            <p class="font-semibold mt-0.5 text-sky-700 dark:text-sky-400" id="bento-cert-count">6 Sertifikat</p>
+          </div>
+          <div>
+            <p class="text-stone-400 text-xs">Lokasi</p>
+            <p class="font-semibold mt-0.5">Kediri, Jawa Timur</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Tech Stack -->
+      <div class="md:col-span-5 p-7 sm:p-8 rounded-3xl bg-gradient-to-br from-amber-50/80 via-orange-50/40 to-stone-100/70 dark:from-darkcard dark:to-stone-900 border border-amber-200/60 dark:border-stone-800 flex flex-col justify-between">
+        <div>
+          <span class="inline-block px-2.5 py-1 rounded-md bg-amber-100/80 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 text-xs font-semibold">Keahlian Teknis</span>
+          <h3 class="text-xl font-bold mt-3 mb-5">Teknologi Andalan</h3>
+          
+          <div class="space-y-4">
+            <div>
+              <p class="text-xs font-semibold text-stone-500 mb-2">Backend & Database</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full bg-teal-600/10 text-teal-800 dark:text-teal-300 border border-teal-600/20 text-xs font-semibold">Laravel</span>
+                <span class="px-3 py-1 rounded-full bg-indigo-600/10 text-indigo-800 dark:text-indigo-300 border border-indigo-600/20 text-xs font-semibold">PHP 8</span>
+                <span class="px-3 py-1 rounded-full bg-amber-600/10 text-amber-800 dark:text-amber-300 border border-amber-600/20 text-xs font-semibold">MySQL</span>
+                <span class="px-3 py-1 rounded-full bg-sky-600/10 text-sky-800 dark:text-sky-300 border border-sky-600/20 text-xs font-semibold">SQLite</span>
+              </div>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-stone-500 mb-2">Frontend & Styling</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-xs font-medium">HTML5 & CSS3</span>
+                <span class="px-3 py-1 rounded-full bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-xs font-medium">Tailwind CSS</span>
+                <span class="px-3 py-1 rounded-full bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-xs font-medium">JavaScript</span>
+                <span class="px-3 py-1 rounded-full bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-xs font-medium">Blade</span>
+              </div>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-stone-500 mb-2">Alur Kerja</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full bg-rose-600/10 text-rose-800 dark:text-rose-300 border border-rose-600/20 text-xs font-semibold">Git & GitHub</span>
+                <span class="px-3 py-1 rounded-full bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-xs font-medium">VS Code</span>
+                <span class="px-3 py-1 rounded-full bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-xs font-medium">XAMPP</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="max-w-5xl mx-auto px-6 py-20">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400">Studi Kasus & Aplikasi</span>
+        <h2 class="text-3xl sm:text-4xl font-bold mt-1">Proyek Pilihan</h2>
+      </div>
+      
+      <!-- Filter Pills -->
+      <div class="flex flex-wrap gap-2 text-xs font-semibold" id="project-filter-buttons">
+        <button data-filter="all" class="proj-filter-btn px-4 py-2 rounded-full bg-teal-700 text-white transition">Semua</button>
+        <button data-filter="laravel" class="proj-filter-btn px-4 py-2 rounded-full bg-white dark:bg-darkcard border border-stone-200 dark:border-stone-800 hover:border-teal-600 transition">Laravel</button>
+        <button data-filter="php" class="proj-filter-btn px-4 py-2 rounded-full bg-white dark:bg-darkcard border border-stone-200 dark:border-stone-800 hover:border-amber-600 transition">PHP & MySQL</button>
+        <button data-filter="system" class="proj-filter-btn px-4 py-2 rounded-full bg-white dark:bg-darkcard border border-stone-200 dark:border-stone-800 hover:border-indigo-600 transition">System Analysis</button>
+      </div>
+    </div>
+
+    <!-- Project Cards -->
+    <div class="space-y-8">
+      <!-- Project 1 -->
+      <article data-category="laravel" class="project-card group rounded-3xl bg-white dark:bg-darkcard border border-stone-200/80 dark:border-stone-800 overflow-hidden hover:border-teal-400/70 hover:shadow-xl hover:shadow-teal-900/5 transition-all duration-300">
+        <div class="grid md:grid-cols-12 items-center">
+          <div class="md:col-span-5 bg-gradient-to-br from-teal-100/80 to-emerald-50/70 dark:from-teal-950/50 dark:to-emerald-950/30 p-8 h-full flex items-center justify-center border-b md:border-b-0 md:border-r border-stone-200/60 dark:border-stone-800">
+            <div class="w-full bg-white dark:bg-stone-900 rounded-2xl p-4 shadow-sm border border-teal-200/60 dark:border-stone-700 group-hover:scale-[1.02] transition-transform duration-300">
+              <div class="flex items-center gap-1.5 mb-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              </div>
+              <div class="space-y-2">
+                <div class="h-3 w-2/3 bg-teal-600/25 rounded"></div>
+                <div class="h-2 w-full bg-stone-100 dark:bg-stone-800 rounded"></div>
+                <div class="h-2 w-5/6 bg-stone-100 dark:bg-stone-800 rounded"></div>
+                <div class="pt-2 flex gap-2">
+                  <span class="px-2 py-0.5 text-[10px] rounded bg-teal-100 text-teal-800 font-semibold">Konsultasi Bidan</span>
+                  <span class="px-2 py-0.5 text-[10px] rounded bg-emerald-100 text-emerald-800 font-semibold">SDG 3</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="md:col-span-7 p-7 sm:p-9">
+            <div class="flex items-center gap-2 text-xs font-semibold text-teal-700 dark:text-teal-400 mb-2">
+              <span>Laravel</span> • <span>SQLite</span> • <span>Git Collaboration</span>
+            </div>
+            <h3 class="text-2xl font-bold mb-3">Sistem Informasi Posyandu (SDG 3)</h3>
+            <p class="text-sm sm:text-base text-stone-600 dark:text-stone-400 leading-relaxed mb-6">
+              Aplikasi web kolaboratif untuk mendigitalisasi pencatatan layanan kesehatan ibu dan anak. Bertanggung jawab penuh merancang dan membangun modul <strong class="text-ink dark:text-stone-200 font-medium">Konsultasi Bidan</strong>, relasi database antar-entitas, serta validasi data.
+            </p>
+            <button onclick="openProjectModal('posyandu')" class="inline-flex items-center gap-2 text-sm font-semibold text-teal-700 dark:text-teal-400 hover:underline">
+              Baca Detail Studi Kasus <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article data-category="php" class="project-card group rounded-3xl bg-white dark:bg-darkcard border border-stone-200/80 dark:border-stone-800 overflow-hidden hover:border-amber-400/70 hover:shadow-xl hover:shadow-amber-900/5 transition-all duration-300">
+        <div class="grid md:grid-cols-12 items-center">
+          <div class="md:col-span-5 bg-gradient-to-br from-amber-100/80 to-orange-50/70 dark:from-amber-950/40 dark:to-orange-950/20 p-8 h-full flex items-center justify-center border-b md:border-b-0 md:border-r border-stone-200/60 dark:border-stone-800">
+            <div class="w-full bg-white dark:bg-stone-900 rounded-2xl p-4 shadow-sm border border-amber-200/60 dark:border-stone-700 group-hover:scale-[1.02] transition-transform duration-300">
+              <div class="flex items-center gap-1.5 mb-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div class="h-14 rounded-lg bg-amber-200/60 dark:bg-stone-800"></div>
+                <div class="h-14 rounded-lg bg-orange-100/80 dark:bg-stone-800"></div>
+                <div class="h-14 rounded-lg bg-stone-100 dark:bg-stone-800"></div>
+              </div>
+              <div class="mt-3 flex justify-between items-center">
+                <span class="text-[10px] font-medium text-stone-500">Status Stok: Tersedia</span>
+                <span class="px-2 py-0.5 text-[10px] rounded bg-amber-100 text-amber-800 font-semibold">Session Auth</span>
+              </div>
+            </div>
+          </div>
+          <div class="md:col-span-7 p-7 sm:p-9">
+            <div class="flex items-center gap-2 text-xs font-semibold text-amber-700 dark:text-amber-400 mb-2">
+              <span>PHP Native</span> • <span>MySQL</span> • <span>Session Security</span>
+            </div>
+            <h3 class="text-2xl font-bold mb-3">Aplikasi Perpustakaan Digital</h3>
+            <p class="text-sm sm:text-base text-stone-600 dark:text-stone-400 leading-relaxed mb-6">
+              Sistem manajemen katalog dan sirkulasi buku berbasis PHP dan MySQL. Dilengkapi autentikasi <strong class="text-ink dark:text-stone-200 font-medium">PHP Session & Remember Me</strong>, pembaruan stok buku otomatis, serta validasi keamanan unggah file sampul.
+            </p>
+            <button onclick="openProjectModal('perpus')" class="inline-flex items-center gap-2 text-sm font-semibold text-amber-700 dark:text-amber-400 hover:underline">
+              Baca Detail Studi Kasus <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 3 -->
+      <article data-category="system" class="project-card group rounded-3xl bg-white dark:bg-darkcard border border-stone-200/80 dark:border-stone-800 overflow-hidden hover:border-indigo-400/70 hover:shadow-xl hover:shadow-indigo-900/5 transition-all duration-300">
+        <div class="grid md:grid-cols-12 items-center">
+          <div class="md:col-span-5 bg-gradient-to-br from-indigo-100/70 to-sky-50/70 dark:from-indigo-950/40 dark:to-sky-950/20 p-8 h-full flex items-center justify-center border-b md:border-b-0 md:border-r border-stone-200/60 dark:border-stone-800">
+            <div class="w-full bg-white dark:bg-stone-900 rounded-2xl p-4 shadow-sm border border-indigo-200/60 dark:border-stone-700 group-hover:scale-[1.02] transition-transform duration-300">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-500">SLA Monitoring</span>
+                <span class="text-[10px] font-semibold text-emerald-600">98.4% On-Time</span>
+              </div>
+              <div class="w-full bg-indigo-50 dark:bg-stone-800 h-2 rounded-full overflow-hidden mb-3">
+                <div class="bg-indigo-600 h-full w-4/5 rounded-full"></div>
+              </div>
+              <div class="text-[10px] text-stone-500">Evaluasi Kinerja Vendor & Distribusi</div>
+            </div>
+          </div>
+          <div class="md:col-span-7 p-7 sm:p-9">
+            <div class="flex items-center gap-2 text-xs font-semibold text-indigo-700 dark:text-indigo-400 mb-2">
+              <span>System Analysis & Design</span> • <span>SLA Tracking</span>
+            </div>
+            <h3 class="text-2xl font-bold mb-3">Sistem Pengawasan Program MBG</h3>
+            <p class="text-sm sm:text-base text-stone-600 dark:text-stone-400 leading-relaxed mb-6">
+              Rancang bangun sistem informasi untuk mengawasi kinerja vendor penyedia, ketepatan waktu distribusi (<em class="italic">Service Level Agreement</em>), serta efektivitas cakupan Program Makan Bergizi Gratis.
+            </p>
+            <button onclick="openProjectModal('mbg')" class="inline-flex items-center gap-2 text-sm font-semibold text-indigo-700 dark:text-indigo-400 hover:underline">
+              Baca Detail Studi Kasus <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Featured Certificates Section (Hanya 3 Sertifikat Dicoding di Depan) -->
+  <section id="certificates" class="max-w-5xl mx-auto px-6 py-20 border-t border-stone-200/70 dark:border-stone-800">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400">Kredensial Unggulan</span>
+        <h2 class="text-3xl sm:text-4xl font-bold mt-1">Sertifikat Dicoding Indonesia</h2>
+        <p class="text-sm text-stone-600 dark:text-stone-400 mt-2">Menampilkan 3 sertifikasi kompetensi utama. Klik tombol di samping untuk melihat seluruh koleksi sertifikat saya.</p>
+      </div>
+      
+      <!-- Tombol Membuka Fitur Arsip Semua Sertifikat -->
+      <button onclick="openAllCertsModal()" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-sky-700 hover:bg-sky-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition shrink-0">
+        <span>Lihat Semua Sertifikat (<span id="btn-total-certs">6</span>)</span>
+        <span>→</span>
+      </button>
+    </div>
+
+    <!-- Grid 3 Sertifikat Utama -->
+    <div id="featured-certificates-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Dirender otomatis oleh script.js -->
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="max-w-5xl mx-auto px-6 py-16">
+    <div class="rounded-3xl bg-gradient-to-br from-teal-900 via-stone-900 to-sky-950 text-white p-8 sm:p-14 text-center shadow-lg">
+      <h2 class="text-3xl sm:text-5xl font-bold tracking-tight mb-4">
+        Mari bangun sesuatu yang <span class="font-serif italic font-normal text-amber-300">bermanfaat</span> bersama.
+      </h2>
+      <p class="max-w-xl mx-auto text-stone-300 text-sm sm:text-base mb-8">
+        Saya siap berdiskusi mengenai posisi magang, proyek pengembangan aplikasi web, atau kolaborasi pengembangan sistem informasi.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="radiaxamp2006@gmail.com" class="px-6 py-3 rounded-full bg-amber-400 text-stone-950 font-semibold text-sm hover:bg-amber-300 transition">
+          Kirim Email
+        </a>
+        <a href="https://github.com/Radiaa177" target="_blank" class="px-6 py-3 rounded-full bg-white/10 text-white border border-white/20 font-semibold text-sm hover:bg-white/20 transition">
+          GitHub
+        </a>
+        <a href="#" target="_blank" class="px-6 py-3 rounded-full bg-white/10 text-white border border-white/20 font-semibold text-sm hover:bg-white/20 transition">
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="max-w-5xl mx-auto px-6 py-8 text-center sm:text-left flex flex-col sm:flex-row justify-between items-center text-xs text-stone-500 border-t border-stone-200/80 dark:border-stone-800">
+    <p>© 2026 Nama Lengkap Anda. Hak cipta dilindungi.</p>
+    <p class="mt-2 sm:mt-0">Dirancang dengan palet editorial hangat & fungsional.</p>
+  </footer>
+
+  <!-- Modal Studi Kasus Proyek -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-darkcard border border-stone-200 dark:border-stone-800 rounded-3xl max-w-lg w-full p-7 sm:p-8 shadow-2xl">
+      <div class="flex justify-between items-start gap-4 mb-4">
+        <h3 id="modal-title" class="text-2xl font-bold leading-snug">Judul Proyek</h3>
+        <button onclick="closeProjectModal()" class="w-8 h-8 rounded-full bg-stone-100 dark:bg-stone-800 flex items-center justify-center text-stone-500 hover:text-ink dark:hover:text-white transition">&times;</button>
+      </div>
+      <p id="modal-desc" class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed mb-5"></p>
+      <div class="mb-7 bg-stone-50 dark:bg-stone-900/60 p-4 rounded-2xl border border-stone-100 dark:border-stone-800">
+        <p class="text-xs font-semibold uppercase tracking-wider text-stone-400 mb-2.5">Kontribusi & Implementasi Teknis:</p>
+        <ul id="modal-features" class="list-disc list-inside text-sm text-stone-700 dark:text-stone-300 space-y-1.5"></ul>
+      </div>
+      <div class="flex justify-end gap-3">
+        <button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-full bg-stone-100 dark:bg-stone-800 text-sm font-semibold hover:opacity-80 transition">Tutup</button>
+        <a id="modal-repo" href="#" target="_blank" class="px-5 py-2.5 rounded-full bg-teal-700 text-white text-sm font-semibold hover:bg-teal-800 transition">Lihat Kode di GitHub</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 1: FITUR ARSIP SEMUA SERTIFIKAT -->
+  <div id="all-certs-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-3 sm:p-6">
+    <div class="bg-paper dark:bg-darkpaper border border-stone-200 dark:border-stone-800 rounded-3xl max-w-5xl w-full overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
+      
+      <div class="px-6 sm:px-8 py-5 bg-white dark:bg-darkcard border-b border-stone-200 dark:border-stone-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400">Direktori Kredensial Lengkap</span>
+          <h3 class="text-xl sm:text-2xl font-bold">Semua Sertifikat & Penghargaan</h3>
+        </div>
+        <button onclick="closeAllCertsModal()" class="self-end sm:self-auto w-9 h-9 rounded-full bg-stone-100 dark:bg-stone-800 flex items-center justify-center text-stone-500 hover:text-ink dark:hover:text-white transition text-lg">&times;</button>
+      </div>
+
+      <div class="px-6 sm:px-8 py-4 bg-stone-50/80 dark:bg-stone-900/50 border-b border-stone-200/70 dark:border-stone-800 flex flex-col md:flex-row justify-between gap-3">
+        <div class="flex flex-wrap gap-2 text-xs font-semibold" id="archive-filter-buttons">
+          <button data-archive-filter="all" class="archive-filter-btn px-3.5 py-2 rounded-full bg-ink text-white dark:bg-white dark:text-ink transition">Semua</button>
+          <button data-archive-filter="dicoding" class="archive-filter-btn px-3.5 py-2 rounded-full bg-white dark:bg-darkcard border border-stone-200 dark:border-stone-800 hover:border-sky-600 transition">Dicoding</button>
+          <button data-archive-filter="akademik" class="archive-filter-btn px-3.5 py-2 rounded-full bg-white dark:bg-darkcard border border-stone-200 dark:border-stone-800 hover:border-teal-600 transition">Akademik & Seminar</button>
+          <button data-archive-filter="organisasi" class="archive-filter-btn px-3.5 py-2 rounded-full bg-white dark:bg-darkcard border border-stone-200 dark:border-stone-800 hover:border-amber-600 transition">Kegiatan Kampus</button>
+        </div>
+
+        <div class="relative w-full md:w-64">
+          <input type="text" id="cert-search-input" placeholder="Cari judul atau penerbit..." class="w-full px-4 py-2 rounded-full bg-white dark:bg-darkcard border border-stone-200 dark:border-stone-700 text-xs focus:outline-none focus:border-sky-600" />
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 overflow-y-auto flex-1">
+        <div id="all-certificates-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        <p id="cert-empty-state" class="hidden text-center text-sm text-stone-500 py-12">Tidak ada sertifikat yang sesuai dengan pencarian Anda.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: PENAMPIL DOKUMEN SERTIFIKAT -->
+  <div id="cert-viewer-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-6">
+    <div class="bg-white dark:bg-darkcard border border-stone-200 dark:border-stone-800 rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
+      <div class="flex justify-between items-center px-6 py-4 border-b border-stone-200 dark:border-stone-800">
+        <div>
+          <span id="viewer-issuer" class="text-xs font-semibold text-sky-700 dark:text-sky-400">Penerbit</span>
+          <h3 id="viewer-title" class="text-base sm:text-lg font-bold">Judul Sertifikat</h3>
+        </div>
+        <button onclick="closeCertViewer()" class="w-8 h-8 rounded-full bg-stone-100 dark:bg-stone-800 flex items-center justify-center text-stone-500 hover:text-ink dark:hover:text-white transition">&times;</button>
+      </div>
+      
+      <div id="viewer-content-area" class="bg-stone-200 dark:bg-stone-950 flex-1 min-h-[55vh] sm:min-h-[65vh] flex items-center justify-center overflow-auto"></div>
+
+      <div class="px-6 py-4 flex flex-wrap justify-between items-center gap-3 text-xs text-stone-500 border-t border-stone-200 dark:border-stone-800">
+        <span id="viewer-meta">Diterbitkan: -</span>
+        <div class="flex flex-wrap gap-2">
+          <a id="viewer-download" href="#" target="_blank" class="px-4 py-2 rounded-full bg-sky-700 text-white font-semibold hover:bg-sky-800 transition">
+            Buka / Unduh File
+          </a>
+          <a id="viewer-verify" href="#" target="_blank" class="px-4 py-2 rounded-full bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300 font-semibold hover:opacity-90 transition">
+            Verifikasi Kredensial ↗
+          </a>
+          <button onclick="closeCertViewer()" class="px-4 py-2 rounded-full bg-stone-100 dark:bg-stone-800 text-ink dark:text-white font-semibold">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
